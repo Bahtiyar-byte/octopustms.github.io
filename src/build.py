@@ -24,8 +24,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from strings import (ASK_BRANDON_LIVE, ASK_BRANDON_URL, CALC, CONTACT_EMAIL, DEMO_URL, EN, PARTNERS_EMAIL,
-                     POSTHOG_HOST, POSTHOG_KEY, PRIVACY_EMAIL, REGISTER_URL, RU, SITE, STAGES, WORKS)
+from strings import (ASK_BRANDON_LIVE, ASK_BRANDON_URL, CALC, CONTACT_EMAIL, DEMO_URL, DRIVER_SEES_RATE_CON, EN,
+                     PARTNERS_EMAIL, POSTHOG_HOST, POSTHOG_KEY, PRIVACY_EMAIL, REGISTER_URL, RU, SITE, STAGES, WORKS)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -874,7 +874,7 @@ def jsonld(lang: str, strings: dict, canonical: str) -> str:
             "description": strings["meta"]["description"],
             "offers": [
                 {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "name": "Per load",
-                 "description": "$20 per load. No subscription. No seats. No load, no fee."},
+                 "description": "$20 per load. No subscription required. No seats. No load, no fee."},
             ],
             "publisher": {"@id": f"{SITE}/#org"},
         },
@@ -1384,7 +1384,7 @@ def landing(lang: str, prefix: str) -> str:
 
 {calc_html(s, lang)}
 
-{two_html(s, lang)}
+{two_html(s, lang) if DRIVER_SEES_RATE_CON else ""}
 
 {who_html(s)}
 
@@ -1656,7 +1656,7 @@ def legal_page(out_dir: str, md_file: str, page_title: str) -> str:
 
 # Slugs of the knowledge articles. Each has src/articles/<slug>.en.md and <slug>.ru.md and is rendered to
 # /learn/<slug>/ and /ru/learn/<slug>/. The landing's "Read more" links point here (see more_link()).
-ARTICLES = ["sasr", "llmp", "no-load-no-fee", "two-screens"]
+ARTICLES = ["sasr", "llmp", "no-load-no-fee"] + (["two-screens"] if DRIVER_SEES_RATE_CON else [])
 
 
 def article_source(slug: str, lang: str) -> tuple[str, str]:

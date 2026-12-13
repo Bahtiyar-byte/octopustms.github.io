@@ -16,7 +16,7 @@ Then commit the regenerated files together with `src/`.
 |---|---|
 | `index.html`, `ru/index.html` | `src/strings.py` + `src/build.py`. Same page with EN and RU pre-rendered. The flag toggle switches language without a reload and remembers the choice. A Russian browser gets RU by default. |
 | `privacy/`, `terms/`, `payment-terms/`, `refund-policy/` | `src/legal/*.md`, which are copies of `docs/legal/*.md` in the octopus app repo. The app copy is canonical: when a legal doc changes there, copy it here and rebuild. |
-| `learn/<slug>/`, `ru/learn/<slug>/` | `src/articles/<slug>.en.md` and `<slug>.ru.md`: short knowledge articles (SASR, LLMP, how the $20 works, one load two screens). Each landing section links to its article with "Read more"; the slugs are listed in `ARTICLES` in `src/build.py`. The first paragraph is the lead and the meta description. |
+| `learn/<slug>/`, `ru/learn/<slug>/` | `src/articles/<slug>.en.md` and `<slug>.ru.md`: short knowledge articles (SASR, LLMP, how the $20 works; "One load, two screens" is built only while `DRIVER_SEES_RATE_CON` is on). Each landing section links to its article with "Read more"; the slugs are listed in `ARTICLES` in `src/build.py`. The first paragraph is the lead and the meta description. |
 | `sitemap.xml`, `robots.txt` | Generated. |
 | `images/og.jpg` | The link-preview image (1200×630): the hero rendered at 1440px wide, light theme, English, about 3 s into the animation, scaled to 1200×630 (Playwright: viewport 1440×756, deviceScaleFactor 1200/1440, JPEG quality 85). Re-take it if the hero changes. |
 
@@ -59,6 +59,8 @@ A floating chat where an AI answers in Brandon's words. It always says it's an A
 Turn it on only after that endpoint is live in production: set `ASK_BRANDON_LIVE = True` in `src/strings.py` and rebuild. With `False`, no chat code or button appears on the page.
 
 ## The truth rule
+
+`DRIVER_SEES_RATE_CON` in `src/strings.py` controls the "One load, two screens" section and its `/learn/two-screens/` article. Both promise that the driver sees the broker's original rate con, which the app does not do yet, so it is `False`. Flip it to `True` and rebuild the day the app ships that view; the copy is kept in `strings.py` and `src/articles/two-screens.*.md`. When you turn it off again, delete the built `learn/two-screens/` and `ru/learn/two-screens/` folders.
 
 Every claim on this site must be true today. Octopus hasn't launched, so: no customer or load counts, no uptime figures, no "hours saved", and no stock or AI-generated photos of Octopus-branded trucks. A real photo of Brandon with his truck is welcome when there is one. No "start free" lures either: the account is free to open, the price is "$20 per load, no load no fee", and the free plan's exact limits are never quoted here because they are set in the app's admin catalog.
 

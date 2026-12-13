@@ -20,7 +20,7 @@ Once the load is In Transit, the fee is earned. The load was found, booked and d
 
 ## A dead month costs $0
 
-There is no subscription, so there is nothing to cancel and nothing to pay in a month nobody hauls. Zero loads, zero dollars. No seats, no per-truck fee, no setup fee, no minimum, no contract. If the price ever changes, you get at least 30 days' written notice first, and nothing changes retroactively.
+The per-load price needs no subscription, so there is nothing to cancel and nothing to pay in a month nobody hauls. Zero loads, zero dollars. No seats, no per-truck fee, no setup fee, no minimum, no contract. If the price ever changes, you get at least 30 days' written notice first, and nothing changes retroactively.
 
 ## What the $20 replaces, and what it doesn't
 
@@ -30,7 +30,7 @@ It does not replace your costs. Insurance, fuel and load-board subscriptions are
 
 ## Driving under someone else's MC?
 
-Then your carrier pays the $20, and you see the broker's real rate confirmation on every load. Send them this page.
+Then the $20 is your carrier's, not yours. Send them this page.
 
 ## The paperwork
 

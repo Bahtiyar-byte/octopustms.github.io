@@ -6,11 +6,11 @@ LLMP is the idea Octopus is built on. A load is not a row in a spreadsheet and n
 
 Every load in Octopus passes the same eight stops, in the same order.
 
-1. **Found.** You search 123Loadboard and DAT from inside Octopus, ranked the way a dispatcher thinks: deadhead first, then rate, broker rating and payment terms.
+1. **Found.** You search 123Loadboard from inside Octopus, and the most profitable load comes first. DAT joins when our agreement with them is signed.
 2. **Booked.** One tap to call or message the broker. Book it and the load is created with the broker, rate and stops already filled in. No retyping.
-3. **Dispatched.** You assign a driver and a truck. The load lands in the driver's app with the broker's real rate confirmation.
+3. **Dispatched.** You assign a driver and a truck. The load lands in the driver's app with the stops, the dates, the broker's contact and his pay.
 4. **Moving.** The driver's phone is the tracker. You see every truck on one map, and the broker gets a tracking link instead of a check call.
-5. **Delivered.** The rate con, the BOL and the signed POD arrive by email on the load's own address, attach themselves, and are read by AI.
+5. **Delivered.** The driver snaps the BOL and the signed POD in the app, you upload the rate con, and AI reads every one.
 6. **Proven.** Before money moves, Octopus checks the delivery: the right document, signed, matching the load, uploaded by the assigned driver.
 7. **Paid.** Settlements for every driver pay type, the factoring package, the invoice synced to QuickBooks. When the money lands, one sound.
 8. **Archived.** One complete record, kept forever, exportable any time.
@@ -19,7 +19,7 @@ Every load in Octopus passes the same eight stops, in the same order.
 
 Most carriers run a load across five tools: a load board, a phone, a group chat, an email inbox and an accounting program. The load exists in all of them and completely in none of them. When a broker short-pays, when a driver disputes his settlement, when an auditor asks for the POD from March, you go digging.
 
-In Octopus the load is one record. The rate con that was booked is the rate con the driver saw, is the rate con the invoice was built from, is the rate con in the archive. Nothing is retyped, so nothing drifts.
+In Octopus the load is one record. The rate con that was booked is the rate con the invoice was built from, is the rate con in the archive. Nothing is retyped, so nothing drifts.
 
 ## Why it's a standard, not a feature
 
