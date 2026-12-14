@@ -1,0 +1,43 @@
+name: Production smoke test (read-only)
+
+# Runs only on pushes to this test branch. Creates no accounts and no data:
+# it reads pages, asks the API whether a made-up email is free, and tries one
+# login with a made-up email that must be rejected.
+on:
+  push:
+    branches: [e2e-prod-smoke]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/smoke && cd /tmp/smoke
+          npm init -y >/dev/null
+          npm i playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Wait for the API to be up (max 12 min)
+        run: |
+          for i in $(seq 1 72); do
+            code=$(curl -s -o /tmp/h.json -w '%{http_code}' --max-time 10 https://api.octopustms.com/actuator/health || true)
+            echo "try $i: $code $(cat /tmp/h.json 2>/dev/null | head -c 200)"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "API never became healthy"; exit 0
+      - name: Run smoke test
+        run: cp .github/smoke/smoke.js /tmp/smoke/ && cd /tmp/smoke && node smoke.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screens
+          path: /tmp/smoke/shots
