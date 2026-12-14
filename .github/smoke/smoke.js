@@ -2,9 +2,11 @@
 const { chromium, request } = require('playwright');
 const fs = require('fs');
 
-const API = 'https://api.octopustms.com';
-const APP = 'https://app.octopustms.com';
+const API = process.env.API || 'https://api.octopustms.com';
+const APP = process.env.APP || 'https://app.octopustms.com';
 const SITE = 'https://octopustms.com';
+const TAG = process.env.TAG || 'prod';
+const apiHost = new URL(API).host;
 const fake = `smoke-${Date.now()}@example.invalid`;
 const results = [];
 const log = (ok, name, detail = '') => {
@@ -62,11 +64,13 @@ const log = (ok, name, detail = '') => {
     const consoleErrors = [];
     const failed = [];
     page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
-    page.on('response', (r) => { if (r.url().includes('api.octopustms.com') && r.status() >= 500) failed.push(`${r.status()} ${r.url()}`); });
-    page.on('requestfailed', (r) => { if (r.url().includes('api.octopustms.com')) failed.push(`failed ${r.url()} ${r.failure()?.errorText}`); });
+    page.on('response', (r) => { if (r.url().includes(apiHost) && r.status() >= 500) failed.push(`${r.status()} ${r.url()}`); });
+    const notFound = [];
+    page.on('response', (r) => { if (r.status() === 404) notFound.push(r.url()); });
+    page.on('requestfailed', (r) => { if (r.url().includes(apiHost)) failed.push(`failed ${r.url()} ${r.failure()?.errorText}`); });
     try {
       await page.goto(`${APP}/register`, { waitUntil: 'networkidle', timeout: 45000 });
-      await page.screenshot({ path: `shots/${label}-register.png`, fullPage: true });
+      await page.screenshot({ path: `shots/${TAG}-${label}-register.png`, fullPage: true });
       const inputs = await page.locator('input').count();
       log(inputs > 0, `${label} register page renders`, `inputs=${inputs} title=${await page.title()}`);
 
@@ -78,13 +82,20 @@ const log = (ok, name, detail = '') => {
         page.locator('button[type="submit"]').first().click(),
       ]);
       await page.waitForTimeout(2500);
-      await page.screenshot({ path: `shots/${label}-login-bad.png`, fullPage: true });
+      await page.screenshot({ path: `shots/${TAG}-${label}-login-bad.png`, fullPage: true });
       const status = resp ? resp.status() : 'no response';
       log(resp && status >= 400 && status < 500, `${label} login form reaches api`, `login status=${status}`);
     } catch (e) {
-      await page.screenshot({ path: `shots/${label}-error.png`, fullPage: true }).catch(() => {});
+      await page.screenshot({ path: `shots/${TAG}-${label}-error.png`, fullPage: true }).catch(() => {});
       log(false, `${label} browser flow`, e.message);
     }
+    try {
+      await page.goto(`${APP}/admin`, { waitUntil: 'networkidle', timeout: 45000 });
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `shots/${TAG}-${label}-admin.png`, fullPage: true });
+      log(true, `${label} admin url opens`, `landed on ${page.url()}`);
+    } catch (e) { log(false, `${label} admin url opens`, e.message); }
+    if (notFound.length) console.log(`INFO ${label} 404s: ${[...new Set(notFound)].slice(0, 6).join(' | ')}`);
     log(failed.length === 0, `${label} no api 5xx/network failures`, failed.join(' | ') || 'none');
     if (consoleErrors.length) console.log(`INFO ${label} console errors: ${consoleErrors.slice(0, 5).join(' | ').slice(0, 500)}`);
     await page.close();

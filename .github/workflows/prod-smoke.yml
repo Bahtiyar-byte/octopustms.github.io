@@ -34,8 +34,25 @@ jobs:
             sleep 10
           done
           echo "API never became healthy"; exit 0
-      - name: Run smoke test
+      - name: Run smoke test (production)
         run: cp .github/smoke/smoke.js /tmp/smoke/ && cd /tmp/smoke && node smoke.js
+      - name: Wait for the staging API to be up (max 12 min)
+        if: always()
+        run: |
+          for i in $(seq 1 72); do
+            code=$(curl -s -o /tmp/h.json -w '%{http_code}' --max-time 10 https://api-stage.octopustms.com/actuator/health || true)
+            echo "stage try $i: $code $(cat /tmp/h.json 2>/dev/null | head -c 200)"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Staging API never became healthy"; exit 0
+      - name: Run smoke test (staging)
+        if: always()
+        env:
+          API: https://api-stage.octopustms.com
+          APP: https://stage.octopustms.com
+          TAG: stage
+        run: cd /tmp/smoke && node smoke.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
